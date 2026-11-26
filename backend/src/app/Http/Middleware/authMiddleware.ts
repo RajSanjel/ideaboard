@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from "express";
+import jwt from "jsonwebtoken";
 import { ApiResponse } from "../../../@types/ApiResponse.js";
 import { VerifyJwtToken } from "../../../helper/token.js";
 import dbPool from "../../../db.js";
@@ -37,14 +38,22 @@ const verifyAuth = async (req: Request, res: Response, next: NextFunction) => {
 
 		next();
 	} catch (error) {
-		console.error(error);
+		// TokenExpiredError and NotBeforeError inherit from JsonWebTokenError
+		if (error instanceof jwt.JsonWebTokenError) {
+			res.status(401).json({
+				success: false,
+				httpCode: 401,
+				message: "Unauthorized. Invalid or expired session.",
+			});
+			return;
+		}
 
-		const errorResponse: ApiResponse = {
+		console.error(error);
+		res.status(500).json({
 			success: false,
 			httpCode: 500,
 			message: "Internal Server Error",
-		};
-		res.status(errorResponse.httpCode).json(errorResponse);
+		});
 		return;
 	}
 };

@@ -5,6 +5,7 @@ import { Response } from "express";
 const privateKey = process.env.JWT_PRIVATE_KEY;
 const publicKey = process.env.JWT_PUBLIC_KEY;
 const jwt_lifetime = process.env.JWT_LIFETIME;
+
 export const GenerateJwtToken = ({ id }: { id: string }) => {
 	if (!privateKey) {
 		throw new Error(
@@ -31,19 +32,10 @@ export const VerifyJwtToken = (token: string) => {
 			"JWT_PUBLIC_KEY is not defined in the environment variables.",
 		);
 	}
-	try {
-		return jwt.verify(token, publicKey, {
-			algorithms: ["RS512"],
-		}) as { id: string; iat: number; exp: number };
-	} catch (err) {
-		if (err instanceof jwt.TokenExpiredError) {
-			throw new Error("Token has expired.");
-		}
-		if (err instanceof jwt.JsonWebTokenError) {
-			throw new Error("Invalid token.");
-		}
-		throw err;
-	}
+
+	return jwt.verify(token, publicKey, {
+		algorithms: ["RS512"],
+	}) as { id: string; iat: number; exp: number };
 };
 
 export const setAuthCookie = (res: Response, jwt: string) => {

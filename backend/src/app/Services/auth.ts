@@ -1,4 +1,5 @@
 import { Request } from "express";
+import jwt from "jsonwebtoken";
 import { LoginPayload, SignUpPayload, UserProfile } from "../../@types/Auth.js";
 import dbPool from "../../db.js";
 import { ApiResponse } from "../../@types/ApiResponse.js";
@@ -110,8 +111,8 @@ export async function login(req: Request) {
 
 export async function me(req: Request) {
 	try {
-		const jwt = req.cookies.auth_token;
-		if (!jwt) {
+		const jwtToken = req.cookies.auth_token;
+		if (!jwtToken) {
 			const errorResponse: ApiResponse = {
 				success: false,
 				httpCode: 401,
@@ -119,7 +120,7 @@ export async function me(req: Request) {
 			};
 			return errorResponse;
 		}
-		const { id } = VerifyJwtToken(jwt);
+		const { id } = VerifyJwtToken(jwtToken);
 
 		const sqlQuery = `SELECT id, name, email, is_admin, is_staff from users WHERE id=$1`;
 		const value = [id];
@@ -152,12 +153,19 @@ export async function me(req: Request) {
 		};
 		return successResponse;
 	} catch (error) {
+		if (error instanceof jwt.JsonWebTokenError) {
+			return {
+				success: false,
+				httpCode: 401,
+				message: "Unauthorized. Invalid or expired session.",
+			};
+		}
+
 		console.error(error);
-		const errorResponse: ApiResponse = {
+		return {
 			success: false,
 			httpCode: 500,
 			message: "Internal Server Error",
 		};
-		return errorResponse;
 	}
 }
