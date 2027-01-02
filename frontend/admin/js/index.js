@@ -1,7 +1,7 @@
 import API_CONFIG from "../../js/config/api.js";
 import { me, logout } from "../../js/global/auth.js";
 import { formatDate, getCategoryLabel } from "../../js/util/helpers.js";
-import { getInitials } from "../../js/util/helpers.js";
+import { formatName, getInitials, nameHtml } from "../../js/util/helpers.js";
 import { showToast } from "../../js/util/toast.js";
 
 const STATUS_LABELS = {
@@ -62,7 +62,7 @@ async function rowTemplate(item) {
             <td>${category ?? ""}</td>
             <td>
                 <div class="poster_cell">
-                    <span class="poster_name">${item.author_name ?? ""}</span>
+                    <span class="poster_name">${nameHtml(item.author_name, "")}</span>
                     <span class="poster_role">${item.author_role ?? ""}</span>
                 </div>
             </td>
@@ -291,7 +291,7 @@ async function init() {
     const roleEl = document.querySelector(".sidebar_user .user_role");
     const markEl = document.querySelector(".sidebar_user .brand_mark");
 
-    const displayName = user.name || "User";
+    const displayName = formatName(user.name);
 
     if (nameEl) nameEl.textContent = displayName;
     if (roleEl) {

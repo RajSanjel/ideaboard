@@ -1,6 +1,6 @@
 import API_CONFIG from "../../js/config/api.js";
 import { me, logout } from "../../js/global/auth.js";
-import { getInitials } from "../../js/util/helpers.js";
+import { formatName, getInitials, nameHtml } from "../../js/util/helpers.js";
 import { showToast } from "../../js/util/toast.js";
 
 const ADMIN_BASE = `${API_CONFIG.BASE_URL}/api/admin`;
@@ -55,7 +55,7 @@ function rowTemplate(person) {
         <tr data-id="${person.id}" data-access="${access}">
             <td>
                 <div class="poster_cell">
-                    <span class="poster_name">${person.name ?? ""}</span>
+                    <span class="poster_name">${nameHtml(person.name, "")}</span>
                     <span class="poster_role">${person.role ?? ""}</span>
                 </div>
             </td>
@@ -237,7 +237,7 @@ async function init() {
     const roleEl = document.querySelector(".sidebar_user .user_role");
     const markEl = document.querySelector(".sidebar_user .brand_mark");
 
-    const displayName = currentUser.name || "User";
+    const displayName = formatName(currentUser.name);
 
     if (nameEl) nameEl.textContent = displayName;
     if (roleEl) {

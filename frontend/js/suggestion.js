@@ -1,6 +1,8 @@
 import API_CONFIG from "./config/api.js";
 import { getCachedUser } from "./global/auth.js";
 import {
+    formatName,
+    nameHtml,
     getStatusConfig,
     getCategoryLabel,
     formatDate,
@@ -53,7 +55,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         const userNameEl = document.querySelector(".suggestion_meta_bar .user_name");
-        if (userNameEl) userNameEl.textContent = suggestion.author_name;
+        if (userNameEl) userNameEl.textContent = formatName(suggestion.author_name, "—");
 
         const categoryLabel = await getCategoryLabel(suggestion.category);
         const categoryPill = document.querySelector(".category_pill");
@@ -142,7 +144,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const postingAsEl = commentBoxCard.querySelector(".posting_as_text");
 
                 if (commentAvatarEl) commentAvatarEl.textContent = getInitials(user.name);
-                if (postingAsEl) postingAsEl.textContent = `Posting as ${user.name}`;
+                if (postingAsEl) postingAsEl.textContent = `Posting as ${formatName(user.name)}`;
 
                 document.getElementById("postCommentBtn")?.addEventListener("click", async () => {
                     const textarea = commentBoxCard.querySelector(".comment_textarea");
@@ -383,7 +385,7 @@ function commentNode(comment, replies, user) {
                 <div class="user_avatar">${getInitials(comment.author_name)}</div>
                 <div class="comment_content_body">
                     <div class="comment_header_meta">
-                        <span class="user_name">${comment.author_name || "User"}</span>
+                        <span class="user_name">${nameHtml(comment.author_name)}</span>
                         <span class="comment_time">${formatTimeAgo(comment.created_at)}</span>
                     </div>
                     <p class="comment_text">${comment.body}</p>
@@ -514,7 +516,7 @@ function initReplyToggle(suggestionKey) {
                     <textarea class="comment_textarea" placeholder="Write a reply..." rows="2"></textarea>
                 </div>
                 <div class="comment_box_footer" style="padding-left: 44px; margin-top: 10px;">
-                    <span class="posting_as_text">Posting as ${userName}</span>
+                    <span class="posting_as_text">Posting as ${nameHtml(userName)}</span>
                     <button type="button" class="button btn-view submit_inline_reply" style="padding: 6px 14px; font-size: 13px;">Post Reply</button>
                 </div>
             `;

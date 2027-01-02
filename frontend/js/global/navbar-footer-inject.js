@@ -1,4 +1,5 @@
 import { me, logout } from "./auth.js";
+import { nameHtml } from "../util/helpers.js";
 
 async function initLayout() {
     const user = await me();
@@ -21,7 +22,7 @@ async function initLayout() {
                 ? `<li><a href="./admin/">Staff Portal</a></li>`
                 : ''
             }    
-                <li class="nav_user_greeting">Hello, ${user.name || 'User'}</li>
+                <li class="nav_user_greeting">Hello, ${nameHtml(user.name)}</li>
                     
                     <li><button class="button_logout" id="button_logout">Logout</button></li>
                 </ul>          
@@ -54,7 +55,7 @@ async function initLayout() {
         const authFooterLinks = user
             ? `
                 <li class="footer_link"><a href="./suggestions.html">Suggestion Board</a></li>
-                <li class="footer_link"><a href="./about.html">About Ideaboard</a></li>
+                <li class="footer_link"><a href="./about.html">About IdeaBoard</a></li>
                 <li class="footer_link"><a href="./guideline.html">Guidelines to Post</a></li>
             `
             : `
