@@ -1,5 +1,6 @@
 import API_CONFIG from "./config/api.js";
 import { getCachedUser } from './global/auth.js';
+import { nameHtml } from './util/helpers.js';
 
 async function getCategories() {
     try {
@@ -17,7 +18,7 @@ function buildModalHTML(categories, user) {
         categoryOptions += `<option value="${category.id}">${category.label}</option>`;
     });
 
-    const authorName = user ? user.name : 'Anonymous';
+    const authorName = nameHtml(user?.name, 'Anonymous');
 
     return `
         <div class="modal-content">

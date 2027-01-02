@@ -38,6 +38,21 @@ export function formatDate(dateString) {
     });
 }
 
+// Format names for display only. Keep the original value in the account and API.
+export function formatName(name, fallback = "User") {
+    const value = name?.trim().replace(/\s+/gu, " ");
+    if (!value) return fallback;
+    return value.toLowerCase().replace(/(^|[\s.'’\p{Pd}])\p{L}/gu, part => part.toUpperCase());
+}
+
+// Use only in the text of an HTML template. Use formatName for textContent.
+export function nameHtml(name, fallback) {
+    return formatName(name, fallback)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+}
+
 export function getInitials(name) {
     if (!name || name.trim() === "") return "UN";
     return name.split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase();

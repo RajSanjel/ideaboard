@@ -1,6 +1,8 @@
 import API_CONFIG from "./config/api.js";
 import { getCachedUser } from "./global/auth.js";
 import {
+    formatName,
+    nameHtml,
     getStatusConfig,
     formatTimeAgo
 } from "./util/helpers.js";
@@ -266,7 +268,7 @@ async function fetchTopVoted() {
             const displayCategory = categoryMap[suggestion.category] || suggestion.category;
             const timeAgo = formatTimeAgo(new Date(suggestion.created_at));
 
-            if (authorEl) authorEl.textContent = suggestion.author_name || "—";
+            if (authorEl) authorEl.textContent = formatName(suggestion.author_name, "—");
             if (categoryEl) categoryEl.textContent = displayCategory || "—";
             if (dateEl) dateEl.textContent = timeAgo || "—";
 
@@ -331,7 +333,7 @@ function buildSuggestionCard(suggestion) {
                 <p class="suggestion_title">${suggestion.title}</p>
                 <p class="suggestion_desc">${suggestion.description || ""}</p>
                 <div class="details">
-                    <span>${suggestion.author_name}</span>
+                    <span>${nameHtml(suggestion.author_name, "—")}</span>
                     <span>${displayCategory}</span>
                     <span>${suggestion.comments_count || 0} Comments</span>
                     <span>${timeAgo}</span>

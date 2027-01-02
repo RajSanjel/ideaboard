@@ -52,7 +52,7 @@ function validateFirstName() {
     }
 
     if (value.length < 2) {
-        setError(fields.firstName, "First name must be atleast 2 characters long.");
+        setError(fields.firstName, "First Name must be at least 2 characters long.");
         return false;
     }
 
@@ -68,7 +68,7 @@ function validateLastName() {
     }
 
     if (value.length < 2) {
-        setError(fields.lastName, "Last name must be atleast 2 characters long.");
+        setError(fields.lastName, "Last Name must be at least 2 characters long.");
         return false;
     }
 
